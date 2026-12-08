@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System Maturity Self-Assessment</title>
+<link rel="preconnect" href="https://rsms.me/">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<style>
+  :root {
+    /* NN/G brand tokens (Social Design System — Colors & Type) */
+    --maroon:        #79272D;
+    --maroon-deep:   #411720;
+    --maroon-darker: #4C0F17;
+    --red:           #FF5148;
+    --pink:          #FFC5C6;
+    --cream:         #FFEEE9;
+    --pink-fill:     #E4D5D5;
+    --bone:          #F6EFEF;
+    --coral:         #ED989E;
+    --muted:         #6B6B6B;
+
+    --font: "Inter Display", "InterDisplay", "Inter", -apple-system,
+            BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --hairline: 1px solid var(--pink-fill);
+    --rule: 1.5px solid var(--maroon);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::selection { background: var(--pink); color: var(--maroon-deep); }
+
+  body {
+    font-family: var(--font);
+    font-weight: 400;
+    background: var(--cream);
+    color: var(--maroon);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: var(--red);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px 96px; }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--maroon);
+  }
+  .eyebrow .sep { color: var(--red); }
+
+  /* ---------- Masthead ---------- */
+  header { padding: 36px 0 0; }
+  header .eyebrow { display: block; margin-bottom: 40px; }
+  header h1 {
+    font-weight: 600;
+    font-size: clamp(2.5rem, 6vw, 3.9rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: var(--maroon-deep);
+    max-width: 14em;
+  }
+  header h1 .accent { color: var(--red); }
+  header .subtitle {
+    margin-top: 22px;
+    font-size: 1.04rem;
+    max-width: 36em;
+  }
+  header .subtitle em { font-style: italic; }
+  header::after {
+    content: "";
+    display: block;
+    margin-top: 44px;
+    border-top: var(--rule);
+  }
+
+  /* ---------- How it works — marginalia, not a box ---------- */
+  .howto {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px;
+    padding: 26px 0 30px;
+    border-bottom: var(--hairline);
+  }
+  .howto ol {
+    list-style: none;
+    counter-reset: step;
+    max-width: 40em;
+  }
+  .howto ol li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 34px;
+    margin-bottom: 9px;
+    font-size: 0.95rem;
+  }
+  .howto ol li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--maroon-darker);
+    border-bottom: 2px solid var(--red);
+    padding: 0 1px 1px;
+  }
+  .howto .note {
+    margin-top: 14px;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .howto strong { font-weight: 600; }
+
+  details.team {
+    padding: 18px 0 22px;
+    border-bottom: var(--hairline);
+  }
+  details.team summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  details.team summary::-webkit-details-marker { display: none; }
+  details.team summary .plus {
+    color: var(--red);
+    font-weight: 400;
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: transform .15s;
+  }
+  details.team[open] summary .plus { transform: rotate(45deg); }
+  details.team summary .eyebrow { letter-spacing: 0.12em; }
+  details.team ol {
+    margin: 14px 0 0 30px;
+    max-width: 42em;
+    font-size: 0.94rem;
+  }
+  details.team li { margin-bottom: 5px; }
+  details.team strong { font-weight: 600; }
+
+  /* ---------- Competency sections — worksheet rows ---------- */
+  .competency { padding: 40px 0 34px; border-bottom: var(--hairline); }
+  .comp-head {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 20px;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+  .comp-num {
+    font-weight: 300;
+    font-size: 3.6rem;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--maroon-deep);
+  }
+  .comp-num::after { content: "/"; color: var(--red); font-weight: 400; }
+  .comp-head h3 {
+    font-weight: 500;
+    font-size: 1.45rem;
+    letter-spacing: -0.015em;
+    color: var(--maroon-deep);
+  }
+  .comp-head .definition {
+    margin-top: 4px;
+    font-style: italic;
+    font-size: 0.93rem;
+    color: var(--maroon);
+  }
+
+  .levels {
+    display: flex;
+    flex-direction: column;
+    border-top: var(--hairline);
+    margin-left: 116px;
+  }
+  .level {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 10px;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-bottom: var(--hairline);
+    padding: 12px 10px 12px 6px;
+    cursor: pointer;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    color: var(--maroon);
+    transition: background .12s;
+  }
+  .level:hover { background: rgba(255, 197, 198, 0.30); }
+  .level .num {
+    font-weight: 400;
+    font-size: 0.95rem;
+    color: var(--muted);
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+  .level .num::before {
+    content: "/ ";
+    color: transparent;
+    font-weight: 500;
+  }
+  .level .label { font-weight: 600; color: var(--maroon-deep); }
+  .level.selected { background: rgba(255, 197, 198, 0.5); color: var(--maroon-deep); }
+  .level.selected .num { color: var(--maroon-darker); font-weight: 600; }
+  .level.selected .num::before { color: var(--red); }
+  .level:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+
+  @media (max-width: 640px) {
+    .comp-head { grid-template-columns: 1fr; gap: 6px; }
+    .levels { margin-left: 0; }
+    .howto { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ---------- Results — dark editorial panel, full-bleed ---------- */
+  .results-bleed {
+    margin-top: 56px;
+    background: var(--maroon-deep);
+    color: var(--cream);
+  }
+  .results {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 52px 28px 56px;
+  }
+  .results .eyebrow { color: var(--pink); }
+  .results h2 {
+    font-weight: 600;
+    font-size: clamp(2rem, 4.5vw, 2.9rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--cream);
+    margin: 10px 0 6px;
+  }
+  .results h2 .slash { color: var(--red); font-weight: 400; }
+  .results .pending {
+    font-size: 0.92rem;
+    color: var(--pink);
+    margin-bottom: 18px;
+  }
+  .chart-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    align-items: flex-start;
+  }
+  .chart-box { flex: 1 1 340px; min-width: 300px; }
+  .reading-box { flex: 1 1 320px; min-width: 280px; }
+
+  #radar { width: 100%; height: auto; }
+
+  .scoreline {
+    font-size: 0.92rem;
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 8px 2px;
+    border-bottom: 1px solid rgba(255, 238, 233, 0.22);
+  }
+  .scoreline .val { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .scoreline.lowest { color: var(--pink); }
+  .scoreline.lowest span:first-child::after {
+    content: " — lowest";
+    font-style: italic;
+    font-size: 0.82rem;
+    color: var(--red);
+    font-weight: 600;
+  }
+  .scoreline.lowest .val { color: var(--red); }
+  .scoreline.average {
+    border-bottom: none;
+    border-top: 1.5px solid rgba(255, 238, 233, 0.45);
+    margin-top: 2px;
+    font-weight: 600;
+  }
+  .scoreline.average .val { color: var(--pink); }
+
+  .profile { margin-top: 30px; }
+  .profile .rule {
+    border: none;
+    border-top: 1px solid rgba(255, 238, 233, 0.35);
+    margin-bottom: 18px;
+  }
+  .profile h4 {
+    font-weight: 600;
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: var(--cream);
+    margin: 8px 0 14px;
+  }
+  .profile h4 .slash { color: var(--red); font-weight: 400; }
+  .profile p {
+    font-size: 0.97rem;
+    max-width: 46em;
+    margin-bottom: 10px;
+    color: var(--cream);
+  }
+  .profile p strong { font-weight: 600; color: var(--pink); }
+  .profile .focus {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 238, 233, 0.35);
+    font-weight: 500;
+    color: var(--pink);
+  }
+  .profile .focus::before {
+    content: "→ ";
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .meta {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 0.85rem;
+  }
+  .meta label { display: flex; flex-direction: column; gap: 4px; color: var(--pink); }
+  .meta input {
+    border: none;
+    border-bottom: 1px solid rgba(255, 238, 233, 0.45);
+    background: transparent;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 0.95rem;
+    padding: 3px 2px;
+    min-width: 170px;
+    color: var(--cream);
+  }
+  .meta input:focus { outline: none; border-bottom-color: var(--red); }
+
+  .actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--font);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 12px 26px;
+    border-radius: 999px;
+    border: 1.5px solid var(--red);
+    cursor: pointer;
+    background: var(--red);
+    color: var(--maroon-darker);
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .btn:hover { background: var(--pink); border-color: var(--pink); }
+  .btn.secondary {
+    background: transparent;
+    border-color: rgba(255, 238, 233, 0.55);
+    color: var(--cream);
+  }
+  .btn.secondary:hover { border-color: var(--cream); background: rgba(255, 238, 233, 0.08); }
+
+  footer {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 26px 28px 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  footer em { font-style: italic; }
+
+  /* ---------- Print: compact light summary ---------- */
+  @media print {
+    body { background: #fff; }
+    body::before { display: none; }
+    .wrap { padding: 0; max-width: 100%; }
+    .howto, details.team, .actions { display: none; }
+    header::after { margin-top: 12px; }
+    header { padding-top: 0; }
+    .competency { page-break-inside: avoid; padding: 6px 0; }
+    .comp-head { margin-bottom: 4px; }
+    .comp-num { font-size: 1.4rem; }
+    .comp-head .definition { display: none; }
+    .levels { margin-left: 0; border-top: none; }
+    .level { display: none; }
+    .level.selected { display: grid; background: #fff; border-bottom: var(--hairline); padding: 4px 2px; }
+    .results-bleed { background: #fff; color: var(--maroon-deep); margin-top: 16px; }
+    .results { padding: 10px 0; page-break-inside: avoid; }
+    .results h2, .profile h4, .profile p, .scoreline { color: var(--maroon-deep); }
+    .results .eyebrow, .results .pending, .meta label, .profile .focus, .profile p strong { color: var(--maroon); }
+    .scoreline { border-bottom: var(--hairline); }
+    .scoreline.lowest, .scoreline.lowest .val { color: var(--maroon-darker); font-weight: 700; }
+    .scoreline.average { border-top: 1.5px solid var(--pink-fill); }
+    .scoreline.average .val { color: var(--maroon-deep); }
+    .profile .rule, .profile .focus { border-color: var(--pink-fill); }
+    .meta input { border-bottom: 1px solid #999; color: var(--maroon-deep); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="eyebrow">NN<span class="sep">/</span>g Live Training <span class="sep">—</span> Architecting and Managing Effective Design Systems</span>
+    <h1>Design System Maturity<br><span class="accent">Self Assessment</span></h1>
+    <p class="subtitle">Rate your practice across the 6 Dimensions of Design System Maturity to understand how your system is doing and where to focus on next.</p>
+  </header>
+
+  <div class="howto">
+    <span class="eyebrow">How it works</span>
+    <div>
+      <ol>
+        <li>For each of the 6 dimensions below, click the level that most closely matches your <em>current</em> state.</li>
+        <li>If you're between two levels, choose the <strong>lower</strong> one — the assessment is more useful when critical than generous.</li>
+        <li>Your radar hexagon and interpretation appear automatically at the bottom.</li>
+        <li>When you're done, use <strong>Print / Save as PDF</strong> to keep your snapshot. Make a cadence to reassess and compare shapes.</li>
+      </ol>
+      <p class="note">There is no universally correct profile shape. The right profile depends on the scope of your design system and the problems it needs to solve. Match your system capabilities to support your organization's goals.</p>
+    </div>
+  </div>
+
+  <details class="team">
+    <summary><span class="plus">+</span><span class="eyebrow">Doing this with your team? (Recommended after the course)</span></summary>
+    <ol>
+      <li>Have each person score the dimensions <em>independently</em> first. Include a mix of perspectives: design system team members, product team members that use the system, and key stakeholders or sponsors if possible.</li>
+      <li>Compare scores. Where the scoring of one dimension diverges by 2+ points, discuss what's causing the gap. Use that discussion to agree on a final score for each dimension, then plot the shape together.</li>
+      <li>As a team, reflect on the shape: where is the system strong, where are the opportunities, and which dimension would most unlock the others if improved? Use that to decide what to work on next.</li>
+    </ol>
+  </details>
+
+  <div id="competencies"></div>
+
+</div>
+
+<div class="results-bleed">
+  <div class="results" id="results">
+    <span class="eyebrow">Diagnosis</span>
+    <h2>Your Hexagon<span class="slash">/</span></h2>
+    <p class="pending" id="progressNote">Score all 6 dimensions to reveal your profile. (0/6 scored)</p>
+    <div class="chart-row">
+      <div class="chart-box">
+        <svg id="radar" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg" aria-label="Radar chart of dimension scores"></svg>
+      </div>
+      <div class="reading-box">
+        <div id="scoreList"></div>
+        <div class="profile" id="profileBox" style="display:none"></div>
+      </div>
+    </div>
+    <div class="meta">
+      <label>Date of assessment <input type="text" id="metaDate"></label>
+      <label>Assessed by <input type="text"></label>
+      <label>Context (team size, # products, system age) <input type="text" style="min-width:260px"></label>
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+      <button class="btn secondary" onclick="resetAll()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  NN/G Live Online Training: Architecting and Managing Effective Design Systems<br>
+  Read more: <a href="https://www.nngroup.com/articles/design-system-maturity" style="color:inherit">Design-System Maturity: A 6-Dimension Framework</a>
+</footer>
+
+<script>
+// Brand colors used inside the SVG (drawn on the dark maroon panel)
+const SCREEN_C = {
+  grid: "rgba(255, 238, 233, 0.25)",
+  axis: "rgba(255, 238, 233, 0.25)",
+  label: "#FFEEE9",
+  labelLow: "#FF5148",
+  poly: "rgba(255, 81, 72, 0.30)",
+  stroke: "#FF5148",
+  dot: "#FFEEE9",
+  dotLow: "#FF5148",
+  dotLowStroke: "#FFEEE9"
+};
+// Dark-on-light palette for printing (panel background does not print)
+const PRINT_C = {
+  grid: "#948A88",
+  axis: "#948A88",
+  label: "#411720",
+  labelLow: "#79272D",
+  poly: "rgba(121, 39, 45, 0.18)",
+  stroke: "#79272D",
+  dot: "#411720",
+  dotLow: "#79272D",
+  dotLowStroke: "#411720"
+};
+let C = SCREEN_C;
+
+const COMPETENCIES = [
+  {
+    key: "OA",
+    name: "Organizational Alignment",
+    short: "Org Alignment",
+    definition: "How the design system is positioned, funded, supported, and perceived by the broader organization.",
+    levels: [
+      ["Grassroots", "The organization provides no sponsorship, funding, or recognized position for the system. It exists through individual initiative."],
+      ["Aware but unfunded", "Leadership is aware of the system but commits little to no resources. It is treated as a side effort when priorities conflict."],
+      ["Recognized, partial commitment", "The system has a sponsor, and some dedicated time or budget, but sponsorship hinges on a few advocates staying in their roles."],
+      ["Strategically embedded", "Positioning, funding, and value are established and backed by leaders across functions. Support holds steady through typical shifts in priorities and staffing."],
+      ["Organizationally resilient", "The system is treated as core organizational infrastructure, with sustained investment and ongoing priority. Support is institutional, not tied to individual champions, and holds through organizational changes."]
+    ]
+  },
+  {
+    key: "IR",
+    name: "Infrastructure Robustness",
+    short: "Infrastructure",
+    definition: "The quality, coverage, and architecture of what the design system actually provides — components, tokens, documentation, tooling.",
+    levels: [
+      ["Early-stage, ad hoc foundation", "Little usable infrastructure exists. Components, tokens, or documentation are missing, fragmented, or out of date."],
+      ["Emerging foundation with disconnected pieces", "Some components, tokens, and guidelines exist and are usable, but coverage is incomplete, quality is inconsistent, and the system has yet to function as a cohesive whole."],
+      ["Solid core, inconsistent edges", "Components, tokens, and documentation support common needs, but coverage and quality are thinner for less common patterns, platforms, or accessibility cases."],
+      ["Comprehensive and consistent", "Coverage is broad, high quality, and accessible. Design and code stay in sync, and the system reliably meets the needs of most adopters."],
+      ["Scalable and adaptive", "Infrastructure scales across brands, products, and platforms while remaining coherent. The system adapts as needs evolve, including support for AI consumption."]
+    ]
+  },
+  {
+    key: "SE",
+    name: "Support",
+    short: "Support",
+    definition: "The active investment the DS team makes in equipping subscribers to find, understand, and succeed with the system.",
+    levels: [
+      ["No enablement", "No support channel exists. Subscribers discover and apply the system on their own."],
+      ["Reactive and informal", "Support is ad hoc and provided when requested. Little is documented, sometimes leading to repeated questions and uneven access to information."],
+      ["Foundational and self-serve", "Formal resources, such as docs, changelogs, support channels, exist to cover basic needs, but support remains largely passive."],
+      ["Proactive and multi-channel", "Proactive support comes in multiple forms and channels, such as onboarding, demos, and office hours. Enablement is structured, scalable, and effectively serves most subscribers."],
+      ["Comprehensive and tailored", "The team goes out of its way to provide tailored support based on individual subscriber needs. Support spans the full journey from awareness to mastery and is continuously refined based on subscriber feedback and adoption data."]
+    ]
+  },
+  {
+    key: "PA",
+    name: "Adoption",
+    short: "Adoption",
+    definition: "How broadly and deeply the design system has penetrated the organization — whether teams actually use it, rely on it, and trust it.",
+    levels: [
+      ["Negligible or abandoned", "Little to no production work uses the system. Adoption has not begun or taken hold."],
+      ["Pockets of early adoption", "The system is used by a small number of teams or for narrow use cases. Much of the UI is still built outside the system, adoption rides on personal relationships, and deviation is common and untracked."],
+      ["Meaningful but uneven", "A meaningful share of product work relies on the system, but breadth, depth, and consistency of use vary widely across teams, products, or use cases."],
+      ["Broad adoption with controlled deviation", "The system is the default for most product work. Teams apply it consistently, and deviations are tracked, managed, and kept under control."],
+      ["Deep adoption with active pull", "The system is the baseline for all product work, with off-system work being the rare exception. Teams actively invest in the system's success — proactively adopting updates, advocating for it, and contributing improvements back."]
+    ]
+  },
+  {
+    key: "SG",
+    name: "Governance",
+    short: "Governance",
+    definition: "The operating model by which the system makes decisions, absorbs contributions, and maintains coherence through change.",
+    levels: [
+      ["No governance model", "No defined process exists for how the system changes. Components are added, modified, or removed without shared rules or coordination."],
+      ["Ad hoc decision-making", "Informal norms guide decisions, but the process is largely undocumented. Contribution, prioritization, and system updates are handled case by case, often relying on individual influence with uneven outcomes."],
+      ["Documented but inconsistently applied", "A documented governance process exists and works for routine changes, while exceptions, conflicts, and larger changes are often handled outside the defined process or escalated informally."],
+      ["Consistent with clear decision rights", "Clear, maintained models govern contributions, approvals, and versioning. Teams know how to contribute and what to expect, and conflicts are resolved through a defined path."],
+      ["Adaptive governance", "Governance is fully embedded in how the system operates and evolves. The operating model scales across teams and contexts, balances consistency with flexibility, and remains resilient through organizational changes."]
+    ]
+  },
+  {
+    key: "TE",
+    name: "Team Effectiveness",
+    short: "Team",
+    definition: "Whether the people building the system have the capacity, composition, leadership, and collaborative practices to sustain the work.",
+    levels: [
+      ["No dedicated capacity", "Work on the system is incidental, squeezed in around other jobs. There is no stable ownership, and progress depends entirely on individual effort."],
+      ["Emerging but fragmented capability", "A dedicated team exists, but gaps in skills, ownership, or resources limit what the team can reliably deliver."],
+      ["Capable but strained", "The team has the expertise and working practices to deliver reliably, but capacity is stretched, leaving no slack for departures or surprises."],
+      ["Well-composed and collaborative", "The team is staffed and resourced for its scope, and delivers at a steady pace as an integrated design-engineering unit."],
+      ["High-performing and resilient", "The team actively monitors its own health, sustains psychological safety, and remains stable and performant under major stress such as departures or scope changes."]
+    ]
+  }
+];
+
+const scores = {}; // key -> 1..5
+
+// Order the competencies are presented as questions (worksheet rows, top to bottom)
+const QUESTION_ORDER = ["OA", "TE", "IR", "SG", "SE", "PA"];
+// Order the competencies sit on the radar — clockwise from the top
+const CHART_ORDER = ["OA", "TE", "IR", "SG", "SE", "PA"];
+function byKey(key) { return COMPETENCIES.find(function(c) { return c.key === key; }); }
+
+// ---------- Build competency sections ----------
+const container = document.getElementById("competencies");
+QUESTION_ORDER.map(byKey).forEach(function(c, idx) {
+  const section = document.createElement("section");
+  section.className = "competency";
+  section.id = "comp-" + c.key;
+  let html = "<div class='comp-head'>" +
+    "<span class='comp-num' aria-hidden='true'>0" + (idx + 1) + "</span>" +
+    "<div><h3>" + c.name + "</h3><p class='definition'>" + c.definition + "</p></div>" +
+    "</div><div class='levels'>";
+  c.levels.forEach(function(lv, i) {
+    html += "<button class='level' data-key='" + c.key + "' data-score='" + (i + 1) + "'>" +
+      "<span class='num'>" + (i + 1) + "</span>" +
+      "<span><span class='label'>" + lv[0] + ".</span> " + lv[1] + "</span></button>";
+  });
+  html += "</div>";
+  section.innerHTML = html;
+  container.appendChild(section);
+});
+
+container.addEventListener("click", function(e) {
+  const btn = e.target.closest(".level");
+  if (!btn) return;
+  const key = btn.dataset.key;
+  scores[key] = parseInt(btn.dataset.score, 10);
+  document.querySelectorAll(".level[data-key='" + key + "']").forEach(function(b) {
+    b.classList.toggle("selected", b === btn);
+  });
+  render();
+});
+
+function resetAll() {
+  Object.keys(scores).forEach(function(k) { delete scores[k]; });
+  document.querySelectorAll(".level.selected").forEach(function(b) { b.classList.remove("selected"); });
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ---------- Radar chart ----------
+const CX = 210, CY = 190, R = 140;
+function point(i, value) {
+  const angle = (Math.PI / 3) * i - Math.PI / 2; // start at top, 6 axes
+  const r = (value / 5) * R;
+  return [CX + r * Math.cos(angle), CY + r * Math.sin(angle)];
+}
+
+function drawRadar() {
+  const svg = document.getElementById("radar");
+  let s = "";
+  // Grid rings 1..5
+  for (let ring = 1; ring <= 5; ring++) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) pts.push(point(i, ring).join(","));
+    s += "<polygon points='" + pts.join(" ") + "' fill='none' stroke='" + C.grid + "' stroke-width='1'/>";
+  }
+  // Axes + labels
+  for (let i = 0; i < 6; i++) {
+    const p = point(i, 5);
+    s += "<line x1='" + CX + "' y1='" + CY + "' x2='" + p[0] + "' y2='" + p[1] + "' stroke='" + C.axis + "' stroke-width='1'/>";
+    const lp = point(i, 6.05);
+    const c = byKey(CHART_ORDER[i]);
+    const sc = scores[c.key];
+    const lowest = isLowest(c.key);
+    s += "<text x='" + lp[0] + "' y='" + lp[1] + "' text-anchor='middle' dominant-baseline='middle' " +
+         "font-family='Inter Display, InterDisplay, Inter, Arial, sans-serif' font-size='12.5' font-weight='" + (lowest ? "700" : "500") + "' " +
+         "fill='" + (lowest ? C.labelLow : C.label) + "'>" + c.short + (sc ? " (" + sc + ")" : "") + "</text>";
+  }
+  // Score polygon
+  const scored = COMPETENCIES.filter(function(c) { return scores[c.key]; });
+  if (scored.length === 6) {
+    const pts = CHART_ORDER.map(function(key, i) { return point(i, scores[key]).join(","); });
+    s += "<polygon points='" + pts.join(" ") + "' fill='" + C.poly + "' stroke='" + C.stroke + "' stroke-width='2.5' stroke-linejoin='round'/>";
+    CHART_ORDER.forEach(function(key, i) {
+      const p = point(i, scores[key]);
+      const lowest = isLowest(key);
+      s += "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='" + (lowest ? 6 : 4.5) + "' fill='" + (lowest ? C.dotLow : C.dot) + "'" + (lowest ? " stroke='" + C.dotLowStroke + "' stroke-width='1.5'" : "") + "/>";
+    });
+  } else {
+    // Partial: show individual dots for scored axes
+    CHART_ORDER.forEach(function(key, i) {
+      if (!scores[key]) return;
+      const p = point(i, scores[key]);
+      s += "<circle cx='" + p[0] + "' cy='" + p[1] + "' r='4.5' fill='" + C.dot + "'/>";
+    });
+  }
+  svg.innerHTML = s;
+}
+
+function isLowest(key) {
+  const vals = COMPETENCIES.map(function(c) { return scores[c.key]; });
+  if (vals.some(function(v) { return !v; })) return false;
+  const min = Math.min.apply(null, vals);
+  return scores[key] === min;
+}
+
+// ---------- Interpretation ----------
+function interpret() {
+  const vals = COMPETENCIES.map(function(c) { return scores[c.key]; });
+  const min = Math.min.apply(null, vals);
+  const max = Math.max.apply(null, vals);
+  const lowestNames = COMPETENCIES.filter(function(c) { return scores[c.key] === min; }).map(function(c) { return c.short; });
+  const sorted = vals.slice().sort(function(a, b) { return a - b; });
+  const secondMin = sorted[1];
+  const oa = scores.OA, te = scores.TE, ir = scores.IR, pa = scores.PA, se = scores.SE;
+
+  let title, body, focus;
+
+  if ((oa <= 2 || te <= 2) && vals.filter(function(v) { return v >= 3; }).length >= 3) {
+    title = "The Prerequisite Collapse";
+    const which = (oa <= 2 && te <= 2) ? "Organizational Alignment and Team Effectiveness are" : (oa <= 2 ? "Organizational Alignment is" : "Team Effectiveness is");
+    body = which + " low while other dimensions are healthy. Org Alignment sets the ceiling (you can't fund what isn't sanctioned); Team Effectiveness sets the floor (the work is only as good as the people doing it). Your higher scores reflect past investment that current conditions can't sustain.";
+    focus = "Prioritize the collapsed prerequisite — the other dimensions can coast for a while, but the clock is ticking.";
+  } else if (min >= 4) {
+    title = "The Large Balanced Hexagon";
+    body = "A mature, healthy design system — rare and worth protecting. The priority shifts from building dimensions up to maintaining balance.";
+    focus = "Watch for any dimension starting to slip — particularly Team Effectiveness, since burnout is the most common way mature systems regress.";
+  } else if (max <= 2) {
+    title = "The Small Balanced Hexagon";
+    body = "An early-stage practice with limited resources. This is normal — a small, balanced hexagon is a legitimate starting point, not a failure.";
+    focus = "Invest in Infrastructure (build something worth using) and Organizational Alignment (secure the support to continue) before Governance or Support — you need something to govern and enable first.";
+  } else if (lowestNames.length === 1 && secondMin - min >= 2) {
+    title = "The Pentagon with a Dent";
+    body = "One dimension — " + lowestNames[0] + " — is notably lower than the rest and is acting as a bottleneck on everything else. This is often the most actionable profile because it tells you exactly where to focus.";
+    focus = "Concentrate next quarter's investment on " + lowestNames[0] + ". Raising the dent usually unlocks more value than raising an already-strong side.";
+  } else if (max - min >= 2) {
+    title = "The Spiky Hexagon";
+    body = "Some dimensions are well ahead of others — investment has been heavy in some areas and thin in others. Spikes feel like strengths, but the low sides determine how much value the high sides can deliver.";
+    focus = "Focus on your lowest side" + (lowestNames.length > 1 ? "s" : "") + ": " + lowestNames.join(", ") + ".";
+  } else {
+    title = "The Mid-Sized Balanced Hexagon";
+    body = "Your dimensions are developing roughly together — a healthy pattern. No single bottleneck stands out.";
+    focus = "Pick the lowest score (" + lowestNames.join(", ") + ") as the next deliberate investment, and protect the balance as you grow.";
+  }
+
+  // Supply–demand and bridge add-ons
+  let extra = "";
+  if (ir - pa >= 2) {
+    extra += "<p><strong>Supply–demand gap:</strong> Infrastructure (" + ir + ") is well ahead of Adoption (" + pa + ") — a good system teams aren't using. Check Support first: do people know it exists and how to use it?</p>";
+  } else if (pa - ir >= 2) {
+    extra += "<p><strong>Supply–demand gap:</strong> Adoption (" + pa + ") is ahead of Infrastructure (" + ir + ") — teams rely on a system that isn't ready. Prioritize Infrastructure before trust breaks.</p>";
+  }
+  if (se <= 2 && ir >= 4 && pa <= 2) {
+    extra += "<p><strong>The classic “build it and they will come” failure:</strong> the system is good; nobody knows. Support is the bridge you control.</p>";
+  }
+
+  return "<hr class='rule'><span class='eyebrow'>Your profile</span><h4>" + title + "<span class='slash'>/</span></h4><p>" + body + "</p>" + extra + "<p class='focus'>Where to focus: " + focus + "</p>";
+}
+
+// ---------- Render ----------
+function render() {
+  const done = COMPETENCIES.filter(function(c) { return scores[c.key]; }).length;
+  const note = document.getElementById("progressNote");
+  const profileBox = document.getElementById("profileBox");
+  const scoreList = document.getElementById("scoreList");
+
+  scoreList.innerHTML = QUESTION_ORDER.map(byKey).map(function(c) {
+    const v = scores[c.key];
+    return "<div class='scoreline" + (v && done === 6 && isLowest(c.key) ? " lowest" : "") + "'>" +
+      "<span>" + c.name + "</span><span class='val'>" + (v || "–") + "</span></div>";
+  }).join("") +
+    "<div class='scoreline average'><span>Average</span><span class='val'>" +
+    (done === 6 ? (COMPETENCIES.reduce(function(sum, c) { return sum + scores[c.key]; }, 0) / 6).toFixed(1) : "–") +
+    "</span></div>";
+
+  if (done === 6) {
+    note.textContent = "All 6 scored. Use the shape to understand your system's strengths and opportunities.";
+    profileBox.style.display = "block";
+    profileBox.innerHTML = interpret();
+  } else {
+    note.textContent = "Score all 6 dimensions to reveal your profile. (" + done + "/6 scored)";
+    profileBox.style.display = "none";
+  }
+  drawRadar();
+}
+
+// Redraw the radar with a dark-on-light palette for printing, then restore
+function setPalette(p) { C = p; drawRadar(); }
+window.addEventListener("beforeprint", function() { setPalette(PRINT_C); });
+window.addEventListener("afterprint", function() { setPalette(SCREEN_C); });
+if (window.matchMedia) {
+  window.matchMedia("print").addEventListener("change", function(mq) {
+    setPalette(mq.matches ? PRINT_C : SCREEN_C);
+  });
+}
+
+document.getElementById("metaDate").value = new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+render();
+</script>
+</body>
+</html>
